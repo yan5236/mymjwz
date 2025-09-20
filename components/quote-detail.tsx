@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { ArrowLeft, Heart, Share2, BookOpen, Copy, Check, Download } from "lucide-react"
+import { ArrowLeft, Heart, Share2, BookOpen, Copy, Check, Download, Search } from "lucide-react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -55,6 +55,12 @@ export function QuoteDetail({ quote }: QuoteDetailProps) {
 
   const handleDownload = () => {
     setShowImagePreview(true)
+  }
+
+  const handleBingSearch = () => {
+    const searchQuery = `${quote.content} ${quote.author} 名言名句`
+    const encodedQuery = encodeURIComponent(searchQuery)
+    window.open(`https://www.bing.com/search?q=${encodedQuery}`, '_blank')
   }
 
   return (
@@ -160,6 +166,16 @@ export function QuoteDetail({ quote }: QuoteDetailProps) {
                 <Download className="h-4 w-4" />
                 <span className="hidden sm:inline">下载图片</span>
                 <span className="sm:hidden">下载</span>
+              </Button>
+
+              <Button
+                variant="outline"
+                onClick={handleBingSearch}
+                className="flex items-center gap-2 bg-transparent transition-all duration-200 hover:scale-105 active:scale-95"
+              >
+                <Search className="h-4 w-4" />
+                <span className="hidden sm:inline">在Bing搜索</span>
+                <span className="sm:hidden">搜索</span>
               </Button>
             </div>
           </div>

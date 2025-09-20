@@ -29,3 +29,5 @@ next-env.d.ts
 exe
 
 .claude
+
+bash.exe.stackdump
